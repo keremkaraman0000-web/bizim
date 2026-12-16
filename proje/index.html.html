@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sana, İlk Gördüğüm Günden Bugüne… ❤️</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600&family=Caveat:wght@500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-cream: #fdf8f5;
+      --bg-soft: #f7ede8;
+      --card-bg: #ffffff;
+      --primary-rose: #b84a62;
+      --primary-deep: #8c2f45;
+      --accent-gold: #c99a6b;
+      --text-main: #2d2326;
+      --text-muted: #6e5c61;
+      --border-soft: rgba(184, 74, 98, 0.16);
+      --shadow-soft: 0 18px 45px rgba(92, 43, 56, 0.08);
+      --shadow-polaroid: 0 14px 32px rgba(45, 35, 38, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--bg-cream);
+      background-image:
+        radial-gradient(circle at 12% 18%, rgba(235, 198, 206, 0.35) 0%, transparent 45%),
+        radial-gradient(circle at 88% 82%, rgba(232, 205, 185, 0.32) 0%, transparent 48%);
+      color: var(--text-main);
+      min-height: 100vh;
+      line-height: 1.8;
+      overflow-x: hidden;
+    }
+
+    /* Şifre Ekranı */
+    #lock-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: linear-gradient(145deg, #24171b 0%, #3d222b 50%, #26181c 100%);
+      transition: opacity 0.8s ease, visibility 0.8s ease;
+    }
+
+    #lock-screen.unlocked {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .lock-card {
+      width: 100%;
+      max-width: 410px;
+      background: rgba(255, 250, 248, 0.96);
+      backdrop-filter: blur(12px);
+      border-radius: 26px;
+      padding: 42px 32px;
+      text-align: center;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.45);
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      animation: floatIn 0.8s ease;
+    }
+
+    @keyframes floatIn {
+      from { opacity: 0; transform: translateY(20px) scale(0.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .lock-heart {
+      width: 58px;
+      height: 58px;
+      margin: 0 auto 18px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #fce8ec, #f7d2da);
+      color: var(--primary-rose);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 26px;
+      box-shadow: 0 8px 20px rgba(184, 74, 98, 0.18);
+    }
+
+    .lock-card h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--primary-deep);
+      margin-bottom: 8px;
+    }
+
+    .lock-card p {
+      font-size: 0.93rem;
+      color: var(--text-muted);
+      margin-bottom: 26px;
+    }
+
+    .password-form {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .password-input {
+      width: 100%;
+      padding: 14px 18px;
+      border-radius: 14px;
+      border: 1.5px solid #e4cfd4;
+      background: #fff;
+      font-size: 1.15rem;
+      letter-spacing: 0.28em;
+      text-align: center;
+      font-weight: 600;
+      color: var(--primary-deep);
+      outline: none;
+      transition: border-color 0.25s, box-shadow 0.25s;
+    }
+
+    .password-input:focus {
+      border-color: var(--primary-rose);
+      box-shadow: 0 0 0 4px rgba(184, 74, 98, 0.12);
+    }
+
+    .unlock-btn {
+      padding: 14px 20px;
+      border: none;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--primary-rose), var(--primary-deep));
+      color: #fff;
+      font-size: 0.98rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+      box-shadow: 0 10px 24px rgba(140, 47, 69, 0.28);
+    }
+
+    .unlock-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 28px rgba(140, 47, 69, 0.35);
+    }
+
+    .error-msg {
+      min-height: 22px;
+      font-size: 0.86rem;
+      color: #c93b52;
+      font-weight: 500;
+      margin-top: 6px;
+    }
+
+    .shake {
+      animation: shake 0.4s ease;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-8px); }
+      50% { transform: translateX(8px); }
+      75% { transform: translateX(-5px); }
+    }
+
+    /* Ana İçerik */
+    #main-content {
+      display: none;
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 60px 22px 90px;
+      opacity: 0;
+      transition: opacity 1s ease;
+    }
+
+    #main-content.visible {
+      display: block;
+      opacity: 1;
+    }
+
+    .hero-header {
+      text-align: center;
+      max-width: 720px;
+      margin: 0 auto 64px;
+      padding: 36px 24px;
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid var(--border-soft);
+      border-radius: 28px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .hero-badge {
+      display: inline-block;
+      padding: 6px 16px;
+      border-radius: 999px;
+      background: #fae8ec;
+      color: var(--primary-rose);
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    .hero-header h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.1rem, 4.5vw, 3.2rem);
+      font-weight: 700;
+      color: var(--primary-deep);
+      line-height: 1.2;
+      margin-bottom: 12px;
+    }
+
+    .hero-divider {
+      width: 70px;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--primary-rose), transparent);
+      margin: 16px auto 0;
+    }
+
+    /* Zikzak Hikaye Satırları */
+    .story-section {
+      display: flex;
+      flex-direction: column;
+      gap: 54px;
+    }
+
+    .story-row {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      align-items: center;
+      gap: 42px;
+    }
+
+    .story-row.reverse {
+      grid-template-columns: 0.85fr 1.15fr;
+    }
+
+    .story-row.reverse .text-box {
+      order: 2;
+    }
+
+    .story-row.reverse .photo-box {
+      order: 1;
+    }
+
+    .text-box {
+      background: var(--card-bg);
+      padding: 34px 36px;
+      border-radius: 24px;
+      border: 1px solid var(--border-soft);
+      box-shadow: var(--shadow-soft);
+      position: relative;
+    }
+
+    .text-box p {
+      font-size: 1.03rem;
+      color: var(--text-main);
+      margin-bottom: 16px;
+    }
+
+    .text-box p:last-child {
+      margin-bottom: 0;
+    }
+
+    .highlight-quote {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.32rem !important;
+      font-style: italic;
+      font-weight: 600;
+      color: var(--primary-deep) !important;
+      padding-left: 16px;
+      border-left: 3px solid var(--primary-rose);
+      margin: 18px 0;
+    }
+
+    /* Polaroid Fotoğraf Kartları */
+    .photo-box {
+      display: flex;
+      justify-content: center;
+    }
+
+    .polaroid {
+      background: #ffffff;
+      padding: 14px 14px 22px;
+      border-radius: 14px;
+      box-shadow: var(--shadow-polaroid);
+      border: 1px solid rgba(0, 0, 0, 0.05);
+      max-width: 340px;
+      width: 100%;
+      transition: transform 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    .story-row:nth-child(odd) .polaroid {
+      transform: rotate(1.8deg);
+    }
+
+    .story-row:nth-child(even) .polaroid {
+      transform: rotate(-1.8deg);
+    }
+
+    .polaroid:hover {
+      transform: rotate(0deg) scale(1.03);
+      box-shadow: 0 22px 44px rgba(92, 43, 56, 0.18);
+    }
+
+    .polaroid img {
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      object-fit: cover;
+      border-radius: 8px;
+      display: block;
+      background-color: #f4e8eb;
+    }
+
+    .polaroid-caption {
+      font-family: 'Caveat', cursive;
+      font-size: 1.38rem;
+      color: var(--text-muted);
+      text-align: center;
+      margin-top: 12px;
+      line-height: 1.2;
+    }
+
+    /* Çiftli Fotoğraf Gridi */
+    .dual-photos {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      width: 100%;
+      max-width: 420px;
+    }
+
+    .dual-photos .polaroid {
+      padding: 10px 10px 16px;
+      max-width: 100%;
+    }
+
+    .dual-photos .polaroid:first-child {
+      transform: rotate(-2.5deg) translateY(-6px);
+    }
+
+    .dual-photos .polaroid:last-child {
+      transform: rotate(2.5deg) translateY(8px);
+    }
+
+    .dual-photos .polaroid:hover {
+      transform: rotate(0deg) scale(1.04);
+      z-index: 2;
+    }
+
+    /* Kapanış Kartı */
+    .closing-card {
+      margin-top: 64px;
+      text-align: center;
+      background: linear-gradient(145deg, #fff9fa, #fdf1f4);
+      border: 1px solid rgba(184, 74, 98, 0.22);
+      border-radius: 28px;
+      padding: 46px 32px;
+      box-shadow: var(--shadow-soft);
+      max-width: 780px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .closing-card p {
+      font-size: 1.08rem;
+      margin-bottom: 16px;
+      color: var(--text-main);
+    }
+
+    .closing-signature {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--primary-deep);
+      margin-top: 22px;
+    }
+
+    /* Mobil Uyum */
+    @media (max-width: 840px) {
+      .story-row,
+      .story-row.reverse {
+        grid-template-columns: 1fr;
+        gap: 24px;
+      }
+
+      .story-row.reverse .text-box,
+      .story-row.reverse .photo-box {
+        order: unset;
+      }
+
+      .text-box {
+        padding: 26px 22px;
+      }
+
+      .polaroid {
+        max-width: 320px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Şifre Giriş Ekranı -->
+  <div id="lock-screen">
+    <div class="lock-card" id="lock-card">
+      <div class="lock-heart">❤️</div>
+      <h1>Sadece İkimize Özel</h1>
+      <p>Bu sayfadaki satırları ve anılarımızı görmek için özel şifremizi gir.</p>
+      <form class="password-form" id="password-form">
+        <input
+          type="password"
+          id="password-input"
+          class="password-input"
+          placeholder="••••••"
+          inputmode="numeric"
+          autocomplete="off"
+          required
+        />
+        <button type="submit" class="unlock-btn">Anılarımızı Aç</button>
+      </form>
+      <div class="error-msg" id="error-msg"></div>
+    </div>
+  </div>
+
+  <!-- Ana Mektup ve Galeri İçeriği -->
+  <main id="main-content">
+    <header class="hero-header">
+      <span class="hero-badge">Sadece Senin İçin</span>
+      <h1>Sana, İlk Gördüğüm Günden Bugüne… ❤️</h1>
+      <div class="hero-divider"></div>
+    </header>
+
+    <section class="story-section">
+
+      <!-- 1. Bölüm -->
+      <div class="story-row">
+        <div class="text-box">
+          <p>Biliyor musun, bazen hayat insanın karşısına hiç beklemediği birini çıkarıyor. Sen de benim hayatıma tam olarak öyle girdin.</p>
+          <p>Ben iş yerinde çalışırken bir gün senden bir mesaj geldi: <strong>“Ben seni nereden tanıyorum?”</strong> İlk başta beni işletiyorlar sandım. Sonra gerçekten benimle tanışmak, benimle konuşmak istediğini anladım.</p>
+        </div>
+        <div class="photo-box">
+          <figure class="polaroid">
+            <img src="12222.jpg" alt="Birlikte güzel bir anımız" />
+            <figcaption class="polaroid-caption">İyi ki o mesajı atmışsın…</figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <!-- 2. Bölüm (Sol Fotoğraf, Sağ Yazı) -->
+      <div class="story-row reverse">
+        <div class="text-box">
+          <p>Biraz peşimden koşturdun, biraz naz yaptın. Ben de seni biraz beklettim. Sonra baktım, sen vazgeçecek gibisin; bu kez ben senin peşinden koşmaya başladım. Ama aslında bir şeyi itiraf edeyim: Ben seni ilk gördüğüm anda zaten sana tutulmuştum.</p>
+          <p>Tek küçük meselem vardı: Ordulu olman. Ama zamanla onu da kabullendim. Çünkü insan sevince bazı şeylerin ne kadar önemsiz olduğunu anlıyor.</p>
+        </div>
+        <div class="photo-box">
+          <figure class="polaroid">
+            <img src="11999.jpg" alt="Gülümseyen anımız" />
+            <figcaption class="polaroid-caption">İlk gördüğüm anda…</figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <!-- 3. Bölüm -->
+      <div class="story-row">
+        <div class="text-box">
+          <p>Birlikte çok şey yaşadık. Çok zorluklar atlattık, hayatımızdan çok vedalar geçti. Bazen birbirimizi tam anlayamadık, bazen dertleşemedik, bazen empati kuramadık. Kavgalarımız da oldu, kırıldığımız zamanlar da…</p>
+          <p class="highlight-quote">Ama bütün bunların arasında bir şeyi hiç kaybetmedik: Birbirimizi sevdiğimizi.</p>
+        </div>
+        <div class="photo-box">
+          <div class="dual-photos">
+            <figure class="polaroid">
+              <img src="12023.jpg" alt="Gece yürüyüşümüz" />
+              <figcaption class="polaroid-caption">Yan yana</figcaption>
+            </figure>
+            <figure class="polaroid">
+              <img src="11660.jpg" alt="Birlikte gülüşümüz" />
+              <figcaption class="polaroid-caption">Her şeye rağmen</figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4. Bölüm (Sol Fotoğraf, Sağ Yazı) -->
+      <div class="story-row reverse">
+        <div class="text-box">
+          <p>Ben sana baktığımda hâlâ o iş yerindeki masum kızı görüyorum. Tek bir amacı olan, kalbinde sevgi taşıyan o güzel kızı… Ve inan bana, onu hâlâ görmek beni çok mutlu ediyor.</p>
+          <p>Seninle görüşmek, seninle buluşmak, seninle hayaller kurmak bana güç veriyor. Bana umut veriyor. Hayatta güzel şeylerin de olabileceğini gösteriyor.</p>
+        </div>
+        <div class="photo-box">
+          <figure class="polaroid">
+            <img src="11619.jpg" alt="En tatlı hallerimiz" />
+            <figcaption class="polaroid-caption">Kalbinde sevgi taşıyan o güzel kız</figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <!-- 5. Bölüm -->
+      <div class="story-row">
+        <div class="text-box">
+          <p>Sen benim ilk kızımsın. Hayatımda on tane kızım olsa da bu değişmeyecek. Bir tane kızım olsa da yine değişmeyecek. Çünkü bazı ilkler vardır, yeri hiçbir zaman dolmaz.</p>
+          <p>O sürpriz yumurtalar var ya… İlk önce senin eline verilecek. Çünkü senin mutluluğun benim için küçük şeylerde bile çok değerli.</p>
+        </div>
+        <div class="photo-box">
+          <figure class="polaroid">
+            <img src="11634.jpg" alt="Çiçekler ve sürpriz yumurtalar" />
+            <figcaption class="polaroid-caption">Sürpriz yumurtalar ve sen ❤️</figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <!-- 6. Bölüm (Sol Fotoğraf, Sağ Yazı) -->
+      <div class="story-row reverse">
+        <div class="text-box">
+          <p>Ne zaman canın sıkılsa, ne zaman kendini güvende hissetmesen, ne zaman aklın karışsa bil ki ben buradayım. Haklı da olsan, haksız da olsan, her zaman yanında olmaya çalışacağım. Çünkü ben seninle sadece güzel günleri değil, zor günleri de paylaşmak istiyorum.</p>
+        </div>
+        <div class="photo-box">
+          <div class="dual-photos">
+            <figure class="polaroid">
+              <img src="11622.jpg" alt="Yakın çekim anımız" />
+              <figcaption class="polaroid-caption">Her zaman</figcaption>
+            </figure>
+            <figure class="polaroid">
+              <img src="11668.jpg" alt="Mutlu anımız" />
+              <figcaption class="polaroid-caption">Yanındayım</figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+
+      <!-- 7. Bölüm -->
+      <div class="story-row">
+        <div class="text-box">
+          <p>Belki her zaman mükemmel olamayacağız. Belki yine tartışacağız, bazen birbirimizi anlamakta zorlanacağız. Ama umarım hiçbir zaman birbirimizi sevmekten ve birbirimiz için çabalamaktan vazgeçmeyiz.</p>
+          <p><strong>Ben seni çok seviyorum. Bunu hiçbir zaman unutma.</strong></p>
+        </div>
+        <div class="photo-box">
+          <figure class="polaroid">
+            <img src="11630.jpg" alt="Birlikte güzel bir akşam" />
+            <figcaption class="polaroid-caption">İyi ki varsın ❤️</figcaption>
+          </figure>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- Kapanış Bölümü -->
+    <footer class="closing-card">
+      <p>Bu küçük siteyi, bu fotoğrafları ve bu satırları sana hazırlarken tek istediğim yüzünde küçücük de olsa bir gülümseme oluşturabilmekti.</p>
+      <p>Umarım hediyelerimi çok beğenmişsindir.</p>
+      <p>İyi ki o gün bana mesaj atmışsın. İyi ki yollarımız kesişmiş. İyi ki sen…</p>
+      <div class="closing-signature">Seni çok seviyorum. ❤️</div>
+    </footer>
+  </main>
+
+  <script>
+    const CORRECT_PASS = "180820";
+    const form = document.getElementById("password-form");
+    const input = document.getElementById("password-input");
+    const lockScreen = document.getElementById("lock-screen");
+    const lockCard = document.getElementById("lock-card");
+    const errorMsg = document.getElementById("error-msg");
+    const mainContent = document.getElementById("main-content");
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      if (input.value.trim() === CORRECT_PASS) {
+        errorMsg.textContent = "";
+        lockScreen.classList.add("unlocked");
+        mainContent.style.display = "block";
+        setTimeout(() => {
+          mainContent.classList.add("visible");
+        }, 50);
+      } else {
+        errorMsg.textContent = "Yanlış şifre, tekrar dene ❤️";
+        lockCard.classList.remove("shake");
+        void lockCard.offsetWidth;
+        lockCard.classList.add("shake");
+        input.value = "";
+        input.focus();
+      }
+    });
+  </script>
+</body>
+</html>
